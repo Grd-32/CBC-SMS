@@ -38,6 +38,11 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        'sky-blue-light': '#8ecae6',
+        'blue-green': '#219ebc',
+        'deep-space-blue': '#023047',
+        'amber-flame': '#ffb703',
+        'princeton-orange': '#fb8500',
       },
       borderRadius: {
         lg: "var(--radius)",
