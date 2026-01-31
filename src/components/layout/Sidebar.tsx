@@ -186,19 +186,22 @@ export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
         {/* User Profile - Fixed at bottom */}
         {(!sidebarCollapsed || mobileMenuOpen) && (
           <div className="p-2 lg:p-4 border-t border-border flex-shrink-0">
-            <div className="bg-gradient-to-r from-primary/10 to-accent/10 p-3 lg:p-4 rounded-lg border border-border">
+            <button 
+              onClick={() => handleNavigate('settings')}
+              className="w-full bg-gradient-to-r from-primary/10 to-accent/10 p-3 lg:p-4 rounded-lg border border-border hover:from-primary/20 hover:to-accent/20 transition-all duration-200 hover:shadow-md active:scale-95"
+            >
               <div className="flex items-center space-x-2 lg:space-x-3">
                 <div className="w-8 h-8 lg:w-10 lg:h-10 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
                   <span className="text-primary-foreground font-semibold text-xs lg:text-sm">
                     {user?.name.split(' ').map(n => n[0]).join('')}
                   </span>
                 </div>
-                <div className="flex-1 min-w-0">
+                <div className="flex-1 min-w-0 text-left">
                   <p className="text-xs lg:text-sm font-medium text-foreground truncate">{user?.name}</p>
                   <p className="text-xs text-muted-foreground capitalize truncate">{user?.role.replace('_', ' ')}</p>
                 </div>
               </div>
-            </div>
+            </button>
           </div>
         )}
       </div>

@@ -38,6 +38,7 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        /* Brand colors */
         'sky-blue-light': '#8ecae6',
         'blue-green': '#219ebc',
         'deep-space-blue': '#023047',

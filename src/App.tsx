@@ -6,28 +6,28 @@ import { useUI, initializeAllStores } from './store';
 import { DataService } from './lib/data-service';
 
 function AppContent() {
-  const { user, loading, tenant, signIn } = useAuth();
+  const { user, loading, tenant } = useAuth();
   const { theme } = useUI();
   const [showLanding, setShowLanding] = React.useState(false);
   const [dataLoading, setDataLoading] = React.useState(false);
   const location = useLocation();
+  const [initialized, setInitialized] = React.useState(false);
 
-  // Auto-login with demo credentials on mount
+  // Initialize app with mock data on mount
   React.useEffect(() => {
-    if (!user && !loading) {
-      const autoDemoLogin = async () => {
-        try {
-          setDataLoading(true);
-          await signIn('demo@karagita-primary.ac.ke', 'Demo@2024');
-        } catch (err) {
-          console.error('Demo login failed, using mock data:', err);
-          initializeAllStores();
-          setDataLoading(false);
-        }
-      };
-      autoDemoLogin();
+    if (!initialized && !loading) {
+      if (!user) {
+        // No user logged in, use mock data
+        console.log('No user logged in, initializing with mock data');
+        initializeAllStores();
+        setDataLoading(false);
+        setInitialized(true);
+      } else {
+        // User is logged in, will load data in next effect
+        setInitialized(true);
+      }
     }
-  }, [user, loading, signIn]);
+  }, [loading, user, initialized]);
 
   // Load data from database when user is authenticated
   React.useEffect(() => {

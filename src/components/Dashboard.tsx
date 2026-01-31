@@ -19,6 +19,7 @@ import { Analytics } from './pages/Analytics';
 import { Library } from './pages/Library';
 import { Inventory } from './pages/Inventory';
 import { Events } from './pages/Events';
+import { Timetable } from './pages/Timetable';
 import { SubscriptionManager } from './subscription/SubscriptionManager';
 import { useUI, useAuth } from '@/store';
 import { cn } from '@/lib/utils';
@@ -40,6 +41,7 @@ const pages = {
   analytics: Analytics,
   library: Library,
   inventory: Inventory,
+  timetable: Timetable,
   subscription: SubscriptionManager,
 };
 

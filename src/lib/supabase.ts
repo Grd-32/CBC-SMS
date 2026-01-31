@@ -586,14 +586,37 @@ export class AuthService {
     return data
   }
 
-  static async signIn(email: string, password: string) {
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password
-    })
+  static async signIn(email: string, password: string, maxRetries = 3) {
+    let lastError: any
     
-    if (error) throw error
-    return data
+    for (let attempt = 0; attempt < maxRetries; attempt++) {
+      try {
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email,
+          password
+        })
+        
+        if (error) throw error
+        return data
+      } catch (err: any) {
+        lastError = err
+        
+        // Check if it's a rate limit error (429)
+        if (err.status === 429 || err.message?.includes('rate limit')) {
+          if (attempt < maxRetries - 1) {
+            // Exponential backoff: 1s, 2s, 4s
+            const delay = Math.pow(2, attempt) * 1000
+            console.warn(`Rate limited. Retrying in ${delay}ms... (Attempt ${attempt + 1}/${maxRetries})`)
+            await new Promise(resolve => setTimeout(resolve, delay))
+            continue
+          }
+        }
+        
+        throw err
+      }
+    }
+    
+    throw lastError
   }
 
   static async signOut() {
